@@ -41,3 +41,21 @@ elif menu == "Adicionar filme":
             st.success("Filme adicionado com sucesso")
         else:
             st.error("Erro ao adicionar filme")
+
+elif menu == "Atualizar Filme":
+    st.subheader("Atualizar filme")
+    id_filme = st.number_input("ID do Filme a atualizar", min_value=1, step=1)
+    nova_avaliacao = st.number_input("Nova avaliação", min_value=0, max_value=10)
+    
+    if st.button("Atualizar"):
+        dados = {"nova_avaliacao": nova_avaliacao}
+        response = requests.put(f"{API_URL}/filmes/{id_filme}", params=dados)
+        
+        if response.status_code == 200:
+            data = response.json()
+            if "erro" in data:
+                st.warning(data["erro"])
+            else:
+                st.success("Filme atualizado com sucesso!")
+        else:
+            st.error("Erro ao atualizar filme")

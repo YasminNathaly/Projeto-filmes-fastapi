@@ -45,4 +45,4 @@ def adicionar_filme(titulo: str, genero: str, ano: str, avaliacao: float):
 def atualizar_filme(id_filme: int, nova_avaliacao: float):
     filme = funcao.buscar_movie(id_filme)
     if filme:
-        funcao.atualizar_movies(id_filme
+        funcao.atualizar_movies(id_filme)
