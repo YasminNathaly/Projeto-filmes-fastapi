@@ -12,7 +12,9 @@ params = {
     "port": os.getenv("DB_PORT")
 
 }
+
 # Conectar ao banco de dados PostgreSQL
+
 def conectar():
     try:
         conexao = psycopg2.connect(**params)
@@ -22,4 +24,3 @@ def conectar():
     except Exception as erro:
         print(f"Erro de conexão: {erro}")
         return None, None
-conectar()
